@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnGuard — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f7f9;
+      --surface:#ffffff;
+      --surface-soft:#f1f3f5;
+      --text:#111111;
+      --muted:#666b73;
+      --line:#e5e7eb;
+      --primary:#000000;
+      --primary-hover:#1f1f1f;
+      --accent:#0ea5a4;
+      --success:#0f9d58;
+      --radius-xl:24px;
+      --radius-lg:18px;
+      --radius-md:14px;
+      --radius-sm:10px;
+      --shadow:0 20px 60px rgba(16,24,40,0.08);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:'Inter',sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,0,0,0.04), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(14,165,164,0.08), transparent 24%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    a{text-decoration:none;color:inherit;}
+    a:visited,a:active,a:hover,a:focus{text-decoration:none;color:inherit;}
+
+    .page{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1.05fr 0.95fr;
+    }
+
+    .brand-side{
+      padding:40px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      gap:28px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      letter-spacing:-0.03em;
+      font-size:22px;
+      color:#111111;
+      text-decoration:none;
+    }
+
+    .logo:visited,.logo:active,.logo:hover,.logo:focus{
+      color:#111111;
+      text-decoration:none;
+    }
+
+    .logo-mark{
+      width:36px;
+      height:36px;
+      border-radius:12px;
+      background:#000;
+      color:#fff;
+      display:grid;
+      place-items:center;
+      font-size:14px;
+      font-weight:800;
+      flex-shrink:0;
+    }
+
+    .help-link{
+      color:var(--muted);
+      text-decoration:none;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .hero{
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      max-width:560px;
+      gap:22px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:rgba(255,255,255,0.7);
+      border:1px solid rgba(17,17,17,0.08);
+      border-radius:999px;
+      padding:8px 12px;
+      width:max-content;
+      font-size:13px;
+      color:#374151;
+      backdrop-filter:blur(8px);
+    }
+
+    .eyebrow .dot{
+      width:8px;height:8px;border-radius:50%;background:var(--accent);
+    }
+
+    .hero h1{
+      font-size:clamp(38px,5vw,70px);
+      line-height:0.98;
+      letter-spacing:-0.05em;
+      max-width:10ch;
+    }
+
+    .hero p{
+      font-size:18px;
+      color:var(--muted);
+      max-width:52ch;
+    }
+
+    .trust-row{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+
+    .trust-card{
+      background:rgba(255,255,255,0.72);
+      border:1px solid rgba(17,17,17,0.08);
+      backdrop-filter:blur(8px);
+      padding:16px;
+      border-radius:20px;
+    }
+
+    .trust-card strong{
+      display:block;
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:4px;
+    }
+
+    .trust-card span{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .dark-card{
+      border-radius:30px;
+      min-height:200px;
+      background:linear-gradient(135deg,#111 0%, #222 32%, #0ea5a4 140%);
+      position:relative;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:28px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .dark-card::before{
+      content:"";
+      position:absolute;
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.06);
+      top:-80px;
+      right:-50px;
+    }
+
+    .dark-card::after{
+      content:"";
+      position:absolute;
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.05);
+      bottom:-50px;
+      left:-30px;
+    }
+
+    .dark-card-top{
+      position:relative;
+      z-index:1;
+    }
+
+    .dark-card-top small{
+      display:block;
+      font-size:12px;
+      color:rgba(255,255,255,0.65);
+      margin-bottom:8px;
+    }
+
+    .dark-card-top strong{
+      display:block;
+      font-size:26px;
+      line-height:1.1;
+      letter-spacing:-0.04em;
+      color:#fff;
+      max-width:12ch;
+    }
+
+    .dark-card-bottom{
+      position:relative;
+      z-index:1;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .status-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.12);
+      backdrop-filter:blur(8px);
+      font-size:13px;
+      font-weight:700;
+      color:rgba(255,255,255,0.92);
+    }
+
+    .status-dot{
+      width:7px;height:7px;border-radius:50%;background:#4ade80;
+    }
+
+    .auth-side{
+      padding:20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .auth-shell{
+      width:min(520px,100%);
+      background:rgba(255,255,255,0.92);
+      border:1px solid rgba(17,17,17,0.08);
+      backdrop-filter:blur(12px);
+      border-radius:32px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .auth-header{
+      padding:28px 28px 16px;
+    }
+
+    .auth-header h2{
+      font-size:32px;
+      line-height:1.05;
+      letter-spacing:-0.04em;
+      margin-bottom:8px;
+    }
+
+    .auth-header p{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .content{
+      padding:12px 28px 30px;
+    }
+
+    .segment{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
+      background:var(--surface-soft);
+      border-radius:18px;
+      padding:6px;
+      margin-bottom:24px;
+    }
+
+    .segment button{
+      border:0;
+      background:transparent;
+      color:#4b5563;
+      border-radius:14px;
+      padding:12px 10px;
+      font-weight:700;
+      font-size:14px;
+      cursor:pointer;
+    }
+
+    .segment button.active{
+      background:#fff;
+      color:#111;
+      box-shadow:0 1px 3px rgba(16,24,40,0.08);
+    }
+
+    .login-view{
+      display:none;
+    }
+
+    .login-view.active{
+      display:block;
+      animation:fade .22s ease;
+    }
+
+    @keyframes fade{
+      from{opacity:0;transform:translateY(4px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-bottom:16px;
+    }
+
+    label{
+      font-size:13px;
+      font-weight:700;
+      color:#1f2937;
+    }
+
+    .input-wrap{
+      position:relative;
+    }
+
+    input{
+      width:100%;
+      height:52px;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:16px;
+      padding:0 16px;
+      outline:none;
+      font-size:15px;
+      color:#111;
+      transition:border-color .18s ease, box-shadow .18s ease;
+    }
+
+    input::placeholder{
+      color:#9aa1aa;
+    }
+
+    input:focus{
+      border-color:#111;
+      box-shadow:0 0 0 4px rgba(17,17,17,0.06);
+    }
+
+    .input-inline{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:10px;
+    }
+
+    .otp-group{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:10px;
+    }
+
+    .otp-group input{
+      text-align:center;
+      font-size:18px;
+      font-weight:700;
+      padding:0;
+    }
+
+    .password-wrap{
+      position:relative;
+    }
+
+    .password-wrap input{
+      padding-right:52px;
+    }
+
+    .eye-btn{
+      position:absolute;
+      top:50%;
+      right:14px;
+      transform:translateY(-50%);
+      border:none;
+      background:none;
+      cursor:pointer;
+      padding:4px;
+      color:#6b7280;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .eye-btn:hover{
+      color:#111;
+    }
+
+    .row-between{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+
+    .row-between label{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:13px;
+      font-weight:600;
+      color:var(--muted);
+      cursor:pointer;
+    }
+
+    .row-between label input[type="checkbox"]{
+      width:16px;
+      height:16px;
+      border-radius:4px;
+      cursor:pointer;
+    }
+
+    .helper-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:-2px;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    .helper-text{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .link-btn{
+      border:0;
+      background:none;
+      color:#111;
+      font-weight:700;
+      font-size:13px;
+      cursor:pointer;
+      padding:0;
+      text-decoration:none;
+    }
+
+    .link-btn:hover{
+      color:var(--accent);
+    }
+
+    .btn{
+      height:52px;
+      padding:0 18px;
+      border-radius:16px;
+      border:1px solid #111;
+      font-weight:700;
+      font-size:15px;
+      cursor:pointer;
+      transition:background .18s ease;
+    }
+
+    .btn-primary{
+      background:#111;
+      color:#fff;
+      width:100%;
+    }
+
+    .btn-primary:hover{
+      background:var(--primary-hover);
+    }
+
+    .btn-secondary{
+      background:#fff;
+      color:#111;
+      border-color:var(--line);
+    }
+
+    .divider{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin:20px 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .divider::before,.divider::after{
+      content:"";
+      flex:1;
+      height:1px;
+      background:var(--line);
+    }
+
+    .footer-note{
+      margin-top:20px;
+      font-size:12px;
+      color:#6b7280;
+      text-align:center;
+    }
+
+    .footer-note a{
+      color:#111;
+      font-weight:700;
+    }
+
+    .forgot-panel{
+      display:none;
+      animation:fade .22s ease;
+    }
+
+    .forgot-panel.active{
+      display:block;
+    }
+
+    .back-row{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:18px;
+    }
+
+    .back-row button{
+      border:0;
+      background:none;
+      cursor:pointer;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:6px;
+      padding:0;
+    }
+
+    .back-row button:hover{
+      color:#111;
+    }
+
+    @media (max-width: 1080px){
+      .page{
+        grid-template-columns:1fr;
+      }
+      .brand-side{
+        padding-bottom:8px;
+      }
+      .hero{
+        max-width:none;
+      }
+      .trust-row{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 640px){
+      .brand-side{
+        padding:20px 20px 6px;
+      }
+      .auth-side{
+        padding:14px;
+      }
+      .auth-shell{
+        border-radius:24px;
+      }
+      .auth-header,.content{
+        padding-left:18px;
+        padding-right:18px;
+      }
+      .segment{
+        grid-template-columns:1fr;
+      }
+      .otp-group{
+        grid-template-columns:repeat(6,minmax(36px,1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <section class="brand-side">
+      <div class="topbar">
+        <a href="Ghome.html" class="logo" aria-label="Back to Guard home">
+          <div class="logo-mark">ON</div>
+          <span>Guard</span>
+        </a>
+        <!-- <a class="help-link" href="#">Need help?</a> --> 
+      </div>
+
+      <div class="hero">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          <span>Secure access for users, agents and agencies</span>
+        </div>
+
+        <h1>Welcome back to OnGuard.</h1>
+        <p>
+          Log in to your account to manage bookings, assignments and your profile.
+          All roles use the same secure login flow.
+        </p>
+
+        <div class="trust-row">
+          <div class="trust-card">
+            <strong>Role-based access</strong>
+            <span>Users, agents and agencies each enter their own secure portal.</span>
+          </div>
+          <div class="trust-card">
+            <strong>OTP verification</strong>
+            <span>One-time password confirmation on every login attempt.</span>
+          </div>
+          <div class="trust-card">
+            <strong>Always available</strong>
+            <span>24/7 access to your assigned services and bookings.</span>
+          </div>
+        </div>
+
+        <div class="dark-card">
+          <div class="dark-card-top">
+            <small>Active session</small>
+            <strong>Verified security, always on.</strong>
+          </div>
+          <div class="dark-card-bottom">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              System online
+            </div>
+            <span style="color:rgba(255,255,255,0.6);font-size:13px;"> OnGuard — 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-side">
+      <div class="auth-shell">
+        <div class="auth-header">
+          <h2>Log in</h2>
+          <p>Select your role and Login in to continue.</p>
+        </div>
+
+        <div class="content">
+          <div class="segment" id="loginTabs">
+            <button class="active" data-role="user">User</button>
+            <button data-role="agent">Agent</button>
+            <button data-role="agency">Agency</button>
+          </div>
+
+          <!-- MAIN LOGIN VIEWS -->
+          <div id="mainLogin">
+
+            <!-- USER LOGIN -->
+            <div class="login-view active" data-view="user">
+              <div class="field">
+                <label for="u-mobile">Mobile number</label>
+                <input id="u-mobile" type="tel" placeholder="+91 98765 43210" />
+              </div>
+
+              <div class="field">
+                <label for="u-pass">Password</label>
+                <div class="password-wrap">
+                  <input id="u-pass" type="password" placeholder="Enter your password" />
+                  <button class="eye-btn" type="button" aria-label="Show password" onclick="togglePass('u-pass', this)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="row-between">
+                <label>
+                  <input type="checkbox" />
+                  <span>Remember me</span>
+                </label>
+                <button class="link-btn" onclick="showForgot('user')">Forgot password?</button>
+              </div>
+
+              <button class="btn btn-primary" onclick="handleLogin('user')"><a href="Gbooknow.html">Login</button>
+
+              <div class="divider">or</div>
+
+              <div class="field">
+                <label>Login with OTP instead</label>
+                <div class="input-inline">
+                  <input type="tel" placeholder="+91 98765 43210" />
+                  <button class="btn btn-secondary">Send OTP</button>
+                </div>
+              </div>
+
+              <div class="otp-group" id="u-otp" style="margin-bottom:16px;">
+                <input maxlength="1" />
+                <input maxlength="1" />
+                <input maxlength="1" />
+                <input maxlength="1" />
+                <input maxlength="1" />
+                <input maxlength="1" />
+              </div>
+
+              <div class="helper-row">
+                <span class="helper-text">OTP sent to your mobile number.</span>
+                <button class="link-btn">Resend OTP</button>
+              </div>
+
+              <button class="btn btn-primary" ><a href="Gbooknow.html">Verify OTP & Login</button>
+
+              <p class="footer-note">
+                Don't have an account? <a href="Gsignup.html">Sign up</a>
+              </p>
+            </div>
+
+            <!-- AGENT LOGIN -->
+            <div class="login-view" data-view="agent">
+              <div class="field">
+                <label for="a-mobile">Mobile number</label>
+                <input id="a-mobile" type="tel" placeholder="+91 98765 43210" />
+              </div>
+
+              <div class="field">
+                <label for="a-pass">Password</label>
+                <div class="password-wrap">
+                  <input id="a-pass" type="password" placeholder="Enter your password" />
+                  <button class="eye-btn" type="button" aria-label="Show password" onclick="togglePass('a-pass', this)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="row-between">
+                <label>
+                  <input type="checkbox" />
+                  <span>Remember me</span>
+                </label>
+                <button class="link-btn" onclick="showForgot('agent')">Forgot password?</button>
+              </div>
+
+              <button class="btn btn-primary" onclick="handleLogin('agent')">Login as Agent</button>
+
+              <div class="divider">or</div>
+
+              <div class="field">
+                <label>Login with OTP instead</label>
+                <div class="input-inline">
+                  <input type="tel" placeholder="+91 98765 43210" />
+                  <button class="btn btn-secondary">Send OTP</button>
+                </div>
+              </div>
+
+              <div class="otp-group" id="a-otp" style="margin-bottom:16px;">
+                <input maxlength="1" />
+                <input maxlength="1" />
+                <input maxlength="1" />
+                <input maxlength="1" />
+                <input maxlength="1" />
+                <input maxlength="1" />
+              </div>
+
+              <div class="helper-row">
+                <span class="helper-text">OTP sent to your mobile number.</span>
+                <button class="link-btn">Resend OTP</button>
+              </div>
+
+              <button class="btn btn-primary">Verify OTP & Login</button>
+
+              <p class="footer-note">
+                Not an agent yet? <a href="Gsignup.html">Sign up</a>
+              </p>
+            </div>
+
+            <!-- AGENCY LOGIN -->
+            <div class="login-view" data-view="agency">
+              <div class="field">
+                <label for="ag-email">Email address</label>
+                <input id="ag-email" type="email" placeholder="agency@example.com" />
+              </div>
+
+              <div class="field">
+                <label for="ag-pass">Password</label>
+                <div class="password-wrap">
+                  <input id="ag-pass" type="password" placeholder="Enter your password" />
+                  <button class="eye-btn" type="button" aria-label="Show password" onclick="togglePass('ag-pass', this)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="row-between">
+                <label>
+                  <input type="checkbox" />
+                  <span>Keep me Logged in</span>
+                </label>
+                <button class="link-btn" onclick="showForgot('agency')">Forgot password?</button>
+              </div>
+
+              <button class="btn btn-primary" onclick="handleLogin('agency')">Login as Agency</button>
+
+              <div class="divider">or</div>
+
+              <div class="field">
+                <label>Login with email OTP instead</label>
+                <div class="input-inline">
+                  <input type="email" placeholder="agency@example.com" />
+                  <button class="btn btn-secondary">Send OTP</button>
+                </div>
+              </div>
+
+              <div class="otp-group" id="ag-otp" style="margin-bottom:16px;">
+                <input maxlength="1" />
+                <input maxlength="1" />
+                <input maxlength="1" />
+                <input maxlength="1" />
+                <input maxlength="1" />
+                <input maxlength="1" />
+              </div>
+
+              <div class="helper-row">
+                <span class="helper-text">OTP sent to your email address.</span>
+                <button class="link-btn">Resend OTP</button>
+              </div>
+
+              <button class="btn btn-primary">Verify OTP & Sign in</button>
+
+              <p class="footer-note">
+                Register your agency? <a href="Gsignup.html">Sign up</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- FORGOT PASSWORD PANEL -->
+          <div class="forgot-panel" id="forgotPanel">
+            <div class="back-row">
+              <button type="button" onclick="hideForgot()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                Back to login
+              </button>
+            </div>
+
+            <div style="margin-bottom:20px;">
+              <h3 style="font-size:22px;letter-spacing:-0.03em;margin-bottom:6px;">Reset password</h3>
+              <p style="font-size:14px;color:var(--muted);">Enter the contact you used to sign up and we'll send you a reset link or OTP.</p>
+            </div>
+
+            <div class="field">
+              <label id="forgotLabel">Mobile number</label>
+              <div class="input-inline">
+                <input id="forgotInput" type="tel" placeholder="+91 98765 43210" />
+                <button class="btn btn-secondary">Send OTP</button>
+              </div>
+            </div>
+
+            <div class="otp-group" style="margin-bottom:16px;">
+              <input maxlength="1" />
+              <input maxlength="1" />
+              <input maxlength="1" />
+              <input maxlength="1" />
+              <input maxlength="1" />
+              <input maxlength="1" />
+            </div>
+
+            <div class="helper-row">
+              <span class="helper-text" id="forgotHelper">OTP sent to your mobile number.</span>
+              <button class="link-btn">Resend</button>
+            </div>
+
+            <div class="field">
+              <label>New password</label>
+              <div class="password-wrap">
+                <input type="password" placeholder="Create new password" id="newPass" />
+                <button class="eye-btn" type="button" onclick="togglePass('newPass', this)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary">Reset password</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('#loginTabs button');
+    const views = document.querySelectorAll('.login-view');
+    const mainLogin = document.getElementById('mainLogin');
+    const forgotPanel = document.getElementById('forgotPanel');
+
+    function showRole(role) {
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.role === role));
+      views.forEach(v => v.classList.toggle('active', v.dataset.view === role));
+      hideForgot();
+    }
+
+    tabs.forEach(tab => tab.addEventListener('click', () => showRole(tab.dataset.role)));
+
+    function togglePass(id, btn) {
+      const input = document.getElementById(id);
+      if (!input) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.innerHTML = isHidden
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    }
+
+    function showForgot(role) {
+      const label = document.getElementById('forgotLabel');
+      const input = document.getElementById('forgotInput');
+      const helper = document.getElementById('forgotHelper');
+      if (role === 'agency') {
+        label.textContent = 'Email address';
+        input.type = 'email';
+        input.placeholder = 'agency@example.com';
+        helper.textContent = 'OTP sent to your email address.';
+      } else {
+        label.textContent = 'Mobile number';
+        input.type = 'tel';
+        input.placeholder = '+91 98765 43210';
+        helper.textContent = 'OTP sent to your mobile number.';
+      }
+      mainLogin.style.display = 'none';
+      forgotPanel.classList.add('active');
+    }
+
+    function hideForgot() {
+      mainLogin.style.display = 'block';
+      forgotPanel.classList.remove('active');
+    }
+
+    function handleLogin(role) {
+      const destinations = {
+        user: 'dashboard.html',
+        agent: 'dashboard.html',
+        agency: 'dashboard.html'
+      };
+      window.location.href = destinations[role] || 'dashboard.html';
+    }
+
+    showRole('user');
+  </script>
+</body>
+</html>

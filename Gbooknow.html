@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnGuard — Security Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f7f9;
+      --surface:#ffffff;
+      --surface-soft:#f1f3f5;
+      --text:#111111;
+      --muted:#666b73;
+      --line:#e5e7eb;
+      --accent:#0ea5a4;
+      --accent-soft:#e6f4f1;
+      --success:#0f9d58;
+      --warning:#f59e0b;
+      --shadow:0 4px 24px rgba(16,24,40,0.08);
+      --shadow-sm:0 2px 8px rgba(16,24,40,0.04);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;}
+
+    a{text-decoration:none;color:inherit;}
+    a:visited,a:active,a:hover{text-decoration:none;color:inherit;}
+
+    /* HEADER */
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+      padding:0 24px;
+      height:68px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .header-left{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      letter-spacing:-0.03em;
+      font-size:20px;
+      color:#111111;
+      text-decoration:none;
+    }
+
+    .logo-mark{
+      width:36px;
+      height:36px;
+      border-radius:12px;
+      background:#111;
+      color:#fff;
+      display:grid;
+      place-items:center;
+      font-size:13px;
+      font-weight:800;
+      flex-shrink:0;
+    }
+
+    .location-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      background:var(--accent-soft);
+      border:1px solid rgba(14,165,164,0.18);
+      border-radius:999px;
+      padding:6px 12px;
+      font-size:13px;
+      font-weight:600;
+      color:var(--accent);
+    }
+
+    .header-right{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .user-card{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      background:var(--surface-soft);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:8px 14px;
+      cursor:pointer;
+      transition:background .18s ease;
+    }
+
+    .user-card:hover{
+      background:#e8eaed;
+    }
+
+    .user-avatar{
+      width:34px;
+      height:34px;
+      border-radius:999px;
+      background:linear-gradient(135deg,#111,#0ea5a4);
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-size:13px;
+      font-weight:800;
+      flex-shrink:0;
+      overflow:hidden;
+    }
+
+    .user-info strong{
+      display:block;
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:-0.01em;
+    }
+
+    .user-info span{
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* MAIN */
+    .main{
+      max-width:1320px;
+      margin:0 auto;
+      padding:28px 24px 60px;
+    }
+
+    .page-intro{
+      margin-bottom:28px;
+    }
+
+    .page-intro h1{
+      font-size:clamp(22px,3vw,32px);
+      letter-spacing:-0.04em;
+      font-weight:800;
+      margin-bottom:6px;
+    }
+
+    .page-intro p{
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    /* TABS */
+    .tabs{
+      display:flex;
+      gap:8px;
+      margin-bottom:24px;
+      flex-wrap:wrap;
+    }
+
+    .tab{
+      height:44px;
+      padding:0 18px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-weight:700;
+      font-size:14px;
+      cursor:pointer;
+      color:var(--muted);
+      transition:all .18s ease;
+    }
+
+    .tab.active{
+      background:#111;
+      color:#fff;
+      border-color:#111;
+    }
+
+    .tab:hover:not(.active){
+      background:var(--surface-soft);
+      color:#111;
+    }
+
+    /* SECTION HEADER */
+    .section-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .section-head h2{
+      font-size:20px;
+      letter-spacing:-0.03em;
+      font-weight:800;
+    }
+
+    .count-badge{
+      background:var(--accent-soft);
+      color:var(--accent);
+      border-radius:999px;
+      padding:4px 10px;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    /* CARD GRID */
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));
+      gap:18px;
+      margin-bottom:44px;
+    }
+
+    /* AGENCY / GUARD CARD */
+    .card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:var(--shadow-sm);
+      transition:transform .2s ease, box-shadow .2s ease;
+      cursor:pointer;
+    }
+
+    .card:hover{
+      transform:translateY(-3px);
+      box-shadow:var(--shadow);
+    }
+
+    .card.selected{
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px rgba(14,165,164,0.14), var(--shadow);
+    }
+
+    .card-img{
+      width:100%;
+      height:160px;
+      object-fit:cover;
+      display:block;
+      background:linear-gradient(135deg,#e8eaed,#d1d5db);
+    }
+
+    .card-img-placeholder{
+      width:100%;
+      height:160px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:42px;
+      font-weight:800;
+      color:#fff;
+      letter-spacing:-0.04em;
+    }
+
+    .card-body{
+      padding:18px 20px;
+    }
+
+    .card-type{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      border-radius:999px;
+      padding:4px 10px;
+      font-size:11px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:0.04em;
+      margin-bottom:10px;
+    }
+
+    .card-type.agency{
+      background:#eef2ff;
+      color:#4f46e5;
+    }
+
+    .card-type.guard{
+      background:#fef3c7;
+      color:#92400e;
+    }
+
+    .card-name{
+      font-size:16px;
+      font-weight:800;
+      letter-spacing:-0.02em;
+      margin-bottom:8px;
+      line-height:1.2;
+    }
+
+    .card-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:14px;
+    }
+
+    .meta-item{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      font-size:13px;
+      color:var(--muted);
+      font-weight:500;
+    }
+
+    .meta-item strong{
+      color:#111;
+      font-weight:700;
+    }
+
+    .stars{
+      color:#f59e0b;
+      font-size:13px;
+      letter-spacing:1px;
+    }
+
+    .rate-badge{
+      display:inline-flex;
+      align-items:center;
+      background:var(--accent-soft);
+      border:1px solid rgba(14,165,164,0.14);
+      border-radius:10px;
+      padding:5px 10px;
+      font-size:14px;
+      font-weight:800;
+      color:var(--accent);
+      margin-bottom:14px;
+    }
+
+    .skills-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-bottom:14px;
+    }
+
+    .skill-chip{
+      background:var(--surface-soft);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:4px 10px;
+      font-size:12px;
+      font-weight:600;
+      color:#374151;
+    }
+
+    .card-footer{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding-top:14px;
+      border-top:1px solid var(--line);
+    }
+
+    .select-btn{
+      height:42px;
+      padding:0 18px;
+      border-radius:14px;
+      border:1px solid #111;
+      background:#111;
+      color:#fff;
+      font-weight:700;
+      font-size:14px;
+      cursor:pointer;
+      transition:background .18s ease;
+    }
+
+    .select-btn:hover{
+      background:#222;
+    }
+
+    .select-btn.selected{
+      background:var(--accent);
+      border-color:var(--accent);
+    }
+
+    .compare-btn{
+      height:42px;
+      padding:0 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:#111;
+      font-weight:600;
+      font-size:13px;
+      cursor:pointer;
+      transition:background .18s ease;
+    }
+
+    .compare-btn:hover{
+      background:var(--surface-soft);
+    }
+
+    /* SELECTED TOAST */
+    .selection-bar{
+      position:fixed;
+      bottom:28px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:200;
+      background:#111;
+      color:#fff;
+      border-radius:18px;
+      padding:14px 22px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      box-shadow:0 12px 40px rgba(0,0,0,0.2);
+      font-weight:700;
+      font-size:14px;
+      min-width:280px;
+      transition:opacity .3s ease, transform .3s ease;
+    }
+
+    .selection-bar.hidden{
+      opacity:0;
+      pointer-events:none;
+      transform:translateX(-50%) translateY(20px);
+    }
+
+    .selection-bar .confirm-btn{
+      height:38px;
+      padding:0 16px;
+      border-radius:12px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      font-weight:700;
+      font-size:13px;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+
+    .selection-bar .clear-btn{
+      border:none;
+      background:none;
+      color:rgba(255,255,255,0.6);
+      font-weight:600;
+      font-size:13px;
+      cursor:pointer;
+      padding:0;
+      white-space:nowrap;
+    }
+
+    .selection-bar .clear-btn:hover{
+      color:#fff;
+    }
+
+    /* FILTER ROW */
+    .filter-row{
+      display:flex;
+      gap:10px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+
+    .filter-select{
+      height:42px;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:14px;
+      padding:0 14px;
+      font-size:14px;
+      font-weight:600;
+      color:#111;
+      outline:none;
+      cursor:pointer;
+      appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666b73' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;
+      background-position:right 12px center;
+      padding-right:32px;
+    }
+
+    .filter-select:focus{
+      border-color:#111;
+    }
+
+    @media (max-width: 768px){
+      .site-header{
+        padding:0 16px;
+        height:60px;
+      }
+      .main{
+        padding:20px 16px 60px;
+      }
+      .user-info{
+        display:none;
+      }
+    }
+
+    @media (max-width: 640px){
+      .location-badge{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-left">
+      <a href="Ghome.html" class="logo" aria-label="OnGuard home">
+        <div class="logo-mark">ON</div>
+        <span>Guard</span>
+      </a>
+      <div class="location-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Thane, Maharashtra
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="user-card">
+        <div class="user-avatar">PJ</div>
+        <div class="user-info">
+          <strong>Pawan J.</strong>
+          <span>ID: USR-20489</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <div class="page-intro">
+      <h1>Security services near Thane</h1>
+      <p>Browse verified agencies and individual guards. Check ratings, experience, and book the right protection for your need.</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-section="all" onclick="filterSection('all', this)">All</button>
+      <button class="tab" data-section="agency" onclick="filterSection('agency', this)">Agencies</button>
+      <button class="tab" data-section="guard" onclick="filterSection('guard', this)">Guards</button>
+    </div>
+
+    <!-- FILTER ROW -->
+    <div class="filter-row">
+      <select class="filter-select" onchange="sortCards(this.value)">
+        <option value="">Sort by</option>
+        <option value="rating">Highest Rating</option>
+        <option value="rate-low">Rate: Low to High</option>
+        <option value="rate-high">Rate: High to Low</option>
+        <option value="exp">Most Experienced</option>
+      </select>
+    </div>
+
+    <!-- AGENCIES SECTION -->
+    <div id="agencies-section">
+      <div class="section-head">
+        <h2>Security Agencies <span class="count-badge">7 agencies</span></h2>
+      </div>
+
+      <div class="card-grid" id="agency-grid">
+
+        <!-- AKSHAY SECURITY -->
+        <article class="card" data-type="agency" data-rating="4.8" data-rate="350" data-exp="12">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#1e3a5f,#0ea5a4);">
+            <img src="" alt="Akshay Security Services" width="600" height="160" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:160px;object-fit:cover;position:absolute;top:0;left:0;">
+            AS
+          </div>
+          <div class="card-body">
+            <div class="card-type agency">Agency</div>
+            <div class="card-name">Akshay Security Services</div>
+            <div class="card-meta">
+              <span class="meta-item"><span class="stars">★★★★★</span> <strong>4.8</strong> (142 reviews)</span>
+              <span class="meta-item">🏢 <strong>12 yrs</strong> in service</span>
+              <span class="meta-item">📍 Thane West</span>
+            </div>
+            <div class="rate-badge">₹350/hr · ₹5,800/day</div>
+            <div class="card-footer">
+              <button class="select-btn" onclick="selectCard(this, 'Akshay Security Services')">Book</button>
+              <button class="compare-btn">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ROYAL SECURITY -->
+        <article class="card" data-type="agency" data-rating="4.5" data-rate="280" data-exp="8">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#7c3aed,#111);position:relative;overflow:hidden;">
+            <img src="https://picsum.photos/seed/security2/600/160" alt="Royal Security Agency" width="600" height="160" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:160px;object-fit:cover;position:absolute;top:0;left:0;">
+            RS
+          </div>
+          <div class="card-body">
+            <div class="card-type agency">Agency</div>
+            <div class="card-name">Royal Security Agency</div>
+            <div class="card-meta">
+              <span class="meta-item"><span class="stars">★★★★½</span> <strong>4.5</strong> (98 reviews)</span>
+              <span class="meta-item">🏢 <strong>8 yrs</strong> in service</span>
+              <span class="meta-item">📍 Thane East</span>
+            </div>
+            <div class="rate-badge">₹280/hr · ₹4,500/day</div>
+            <div class="card-footer">
+              <button class="select-btn" onclick="selectCard(this, 'Royal Security Agency')">Book</button>
+              <button class="compare-btn">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ROYAL GUARD -->
+        <article class="card" data-type="agency" data-rating="4.7" data-rate="420" data-exp="15">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#b45309,#111);position:relative;overflow:hidden;">
+            <img src="https://picsum.photos/seed/security3/600/160" alt="Royal Guard Security Services" width="600" height="160" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:160px;object-fit:cover;position:absolute;top:0;left:0;">
+            RG
+          </div>
+          <div class="card-body">
+            <div class="card-type agency">Agency</div>
+            <div class="card-name">Royal Guard Security Services</div>
+            <div class="card-meta">
+              <span class="meta-item"><span class="stars">★★★★★</span> <strong>4.7</strong> (211 reviews)</span>
+              <span class="meta-item">🏢 <strong>15 yrs</strong> in service</span>
+              <span class="meta-item">📍 Kopri, Thane</span>
+            </div>
+            <div class="rate-badge">₹420/hr · ₹6,200/day</div>
+            <div class="card-footer">
+              <button class="select-btn" onclick="selectCard(this, 'Royal Guard Security Services')">Book</button>
+              <button class="compare-btn">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SFS SECURITY -->
+        <article class="card" data-type="agency" data-rating="4.3" data-rate="520" data-exp="20">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#065f46,#111);position:relative;overflow:hidden;">
+            <img src="https://picsum.photos/seed/security4/600/160" alt="SFS Security Services" width="600" height="160" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:160px;object-fit:cover;position:absolute;top:0;left:0;">
+            SFS
+          </div>
+          <div class="card-body">
+            <div class="card-type agency">Agency</div>
+            <div class="card-name">SFS Security Services OPC Pvt. Ltd.</div>
+            <div class="card-meta">
+              <span class="meta-item"><span class="stars">★★★★</span> <strong>4.3</strong> (76 reviews)</span>
+              <span class="meta-item">🏢 <strong>20 yrs</strong> in service</span>
+              <span class="meta-item">📍 Kalwa, Thane</span>
+            </div>
+            <div class="rate-badge">₹520/hr · ₹7,800/day</div>
+            <div class="card-footer">
+              <button class="select-btn" onclick="selectCard(this, 'SFS Security Services')">Book</button>
+              <button class="compare-btn">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- TUFF SECURITY -->
+        <article class="card" data-type="agency" data-rating="4.6" data-rate="300" data-exp="7">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#1e40af,#0ea5a4);position:relative;overflow:hidden;">
+            <img src="https://picsum.photos/seed/security5/600/160" alt="Tuff Security Services" width="600" height="160" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:160px;object-fit:cover;position:absolute;top:0;left:0;">
+            TS
+          </div>
+          <div class="card-body">
+            <div class="card-type agency">Agency</div>
+            <div class="card-name">Tuff Security Services</div>
+            <div class="card-meta">
+              <span class="meta-item"><span class="stars">★★★★½</span> <strong>4.6</strong> (88 reviews)</span>
+              <span class="meta-item">🏢 <strong>7 yrs</strong> in service</span>
+              <span class="meta-item">📍 Mumbra, Thane</span>
+            </div>
+            <div class="rate-badge">₹300/hr · ₹4,800/day</div>
+            <div class="card-footer">
+              <button class="select-btn" onclick="selectCard(this, 'Tuff Security Services')">Book</button>
+              <button class="compare-btn">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- NAIKS -->
+        <article class="card" data-type="agency" data-rating="4.2" data-rate="220" data-exp="5">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#9d174d,#111);position:relative;overflow:hidden;">
+            <img src="https://picsum.photos/seed/security6/600/160" alt="Naiks Enterprises" width="600" height="160" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:160px;object-fit:cover;position:absolute;top:0;left:0;">
+            NE
+          </div>
+          <div class="card-body">
+            <div class="card-type agency">Agency</div>
+            <div class="card-name">Naiks Enterprises</div>
+            <div class="card-meta">
+              <span class="meta-item"><span class="stars">★★★★</span> <strong>4.2</strong> (54 reviews)</span>
+              <span class="meta-item">🏢 <strong>5 yrs</strong> in service</span>
+              <span class="meta-item">📍 Wagle Estate, Thane</span>
+            </div>
+            <div class="rate-badge">₹220/hr · ₹3,500/day</div>
+            <div class="card-footer">
+              <button class="select-btn" onclick="selectCard(this, 'Naiks Enterprises')">Book</button>
+              <button class="compare-btn">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- AJITA SECURITY -->
+        <article class="card" data-type="agency" data-rating="4.9" data-rate="680" data-exp="18">
+          <div class="card-img-placeholder" style="background:linear-gradient(135deg,#111,#0ea5a4);position:relative;overflow:hidden;">
+            <img src="https://picsum.photos/seed/security7/600/160" alt="Ajita Security Services" width="600" height="160" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:160px;object-fit:cover;position:absolute;top:0;left:0;">
+            AJ
+          </div>
+          <div class="card-body">
+            <div class="card-type agency">Agency</div>
+            <div class="card-name">Ajita Security Services</div>
+            <div class="card-meta">
+              <span class="meta-item"><span class="stars">★★★★★</span> <strong>4.9</strong> (319 reviews)</span>
+              <span class="meta-item">🏢 <strong>18 yrs</strong> in service</span>
+              <span class="meta-item">📍 Thane City</span>
+            </div>
+            <div class="rate-badge">₹680/hr · ₹9,500/day</div>
+            <div class="card-footer">
+              <button class="select-btn" onclick="selectCard(this, 'Ajita Security Services')">Book</button>
+              <button class="compare-btn">Add</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- GUARDS SECTION -->
+    <div id="guards-section">
+      <div class="section-head">
+        <h2>Individual Guards <span class="count-badge">4 available</span></h2>
+      </div>
+
+      <div class="card-grid" id="guard-grid">
+
+        <!-- RAJU -->
+        <article class="card" data-type="guard" data-rating="4.7" data-rate="250" data-exp="9">
+          <img src="https://picsum.photos/seed/guard1/600/160" alt="Raju - Security Guard" width="600" height="160" loading="lazy" class="card-img">
+          <div class="card-body">
+            <div class="card-type guard">Guard</div>
+            <div class="card-name">Raju Patil</div>
+            <div class="card-meta">
+              <span class="meta-item"><span class="stars">★★★★★</span> <strong>4.7</strong> (63 reviews)</span>
+              <span class="meta-item">🛡️ <strong>9 yrs</strong> experience</span>
+              <span class="meta-item">📍 Thane West</span>
+            </div>
+            <div class="rate-badge">₹250/hr · ₹4,200/day</div>
+            <div class="skills-row">
+              <span class="skill-chip">CCTV Ops</span>
+              <span class="skill-chip">Crowd Control</span>
+              <span class="skill-chip">First Aid</span>
+            </div>
+            <div class="card-footer">
+              <button class="select-btn" onclick="selectCard(this, 'Raju Patil')">Book</button>
+              <button class="compare-btn">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SHYAAM -->
+        <article class="card" data-type="guard" data-rating="4.4" data-rate="200" data-exp="5">
+          <img src="https://picsum.photos/seed/guard2/600/160" alt="Shyaam - Security Guard" width="600" height="160" loading="lazy" class="card-img">
+          <div class="card-body">
+            <div class="card-type guard">Guard</div>
+            <div class="card-name">Shyaam Kumar</div>
+            <div class="card-meta">
+              <span class="meta-item"><span class="stars">★★★★</span> <strong>4.4</strong> (38 reviews)</span>
+              <span class="meta-item">🛡️ <strong>5 yrs</strong> experience</span>
+              <span class="meta-item">📍 Thane East</span>
+            </div>
+            <div class="rate-badge">₹200/hr · ₹3,200/day</div>
+            <div class="skills-row">
+              <span class="skill-chip">Event Security</span>
+              <span class="skill-chip">Personal Escort</span>
+              <span class="skill-chip">Night Patrol</span>
+            </div>
+            <div class="card-footer">
+              <button class="select-btn" onclick="selectCard(this, 'Shyaam Kumar')">Book</button>
+              <button class="compare-btn">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- RAGHAV -->
+        <article class="card" data-type="guard" data-rating="4.9" data-rate="380" data-exp="14">
+          <img src="https://picsum.photos/seed/guard3/600/160" alt="Raghav - Security Guard" width="600" height="160" loading="lazy" class="card-img">
+          <div class="card-body">
+            <div class="card-type guard">Guard</div>
+            <div class="card-name">Raghav Singh</div>
+            <div class="card-meta">
+              <span class="meta-item"><span class="stars">★★★★★</span> <strong>4.9</strong> (121 reviews)</span>
+              <span class="meta-item">🛡️ <strong>14 yrs</strong> experience</span>
+              <span class="meta-item">📍 Kopri, Thane</span>
+            </div>
+            <div class="rate-badge">₹380/hr · ₹6,000/day</div>
+            <div class="skills-row">
+              <span class="skill-chip">VIP Protection</span>
+              <span class="skill-chip">Armed Guard</span>
+              <span class="skill-chip">Tactical Response</span>
+            </div>
+            <div class="card-footer">
+              <button class="select-btn" onclick="selectCard(this, 'Raghav Singh')">Book</button>
+              <button class="compare-btn">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- VEER -->
+        <article class="card" data-type="guard" data-rating="4.6" data-rate="300" data-exp="8">
+          <img src="https://picsum.photos/seed/guard4/600/160" alt="Veer - Security Guard" width="600" height="160" loading="lazy" class="card-img">
+          <div class="card-body">
+            <div class="card-type guard">Guard</div>
+            <div class="card-name">Veer Deshmukh</div>
+            <div class="card-meta">
+              <span class="meta-item"><span class="stars">★★★★½</span> <strong>4.6</strong> (79 reviews)</span>
+              <span class="meta-item">🛡️ <strong>8 yrs</strong> experience</span>
+              <span class="meta-item">📍 Wagle Estate, Thane</span>
+            </div>
+            <div class="rate-badge">₹300/hr · ₹4,800/day</div>
+            <div class="skills-row">
+              <span class="skill-chip">Residential Guard</span>
+              <span class="skill-chip">Senior Assist</span>
+              <span class="skill-chip">CCTV Ops</span>
+            </div>
+            <div class="card-footer">
+              <button class="select-btn" onclick="selectCard(this, 'Veer Deshmukh')">Book</button>
+              <button class="compare-btn">Add</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- SELECTION BAR -->
+  <div class="selection-bar hidden" id="selectionBar">
+    <span id="selectionText">Selected: —</span>
+    <button class="confirm-btn" onclick="confirmSelection()">Book Now</button>
+    <button class="clear-btn" onclick="clearSelection()">Clear</button>
+  </div>
+
+  <script>
+    let selectedName = null;
+    let selectedBtn = null;
+
+    function selectCard(btn, name) {
+      if (selectedBtn && selectedBtn !== btn) {
+        selectedBtn.classList.remove('selected');
+        selectedBtn.textContent = 'Select';
+        selectedBtn.closest('.card').classList.remove('selected');
+      }
+
+      if (selectedBtn === btn) {
+        btn.classList.remove('selected');
+        btn.textContent = 'Select';
+        btn.closest('.card').classList.remove('selected');
+        selectedBtn = null;
+        selectedName = null;
+        document.getElementById('selectionBar').classList.add('hidden');
+        return;
+      }
+
+      btn.classList.add('selected');
+      btn.textContent = '✓ Selected';
+      btn.closest('.card').classList.add('selected');
+      selectedBtn = btn;
+      selectedName = name;
+
+      const bar = document.getElementById('selectionBar');
+      document.getElementById('selectionText').textContent = 'Selected: ' + name;
+      bar.classList.remove('hidden');
+    }
+
+    function clearSelection() {
+      if (selectedBtn) {
+        selectedBtn.classList.remove('selected');
+        selectedBtn.textContent = 'Select';
+        selectedBtn.closest('.card').classList.remove('selected');
+        selectedBtn = null;
+        selectedName = null;
+      }
+      document.getElementById('selectionBar').classList.add('hidden');
+    }
+
+    function confirmSelection() {
+      if (selectedName) {
+        alert('Booking request sent for: ' + selectedName + '\nOur team will contact you shortly.');
+        clearSelection();
+      }
+    }
+
+    function filterSection(type, clickedTab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      clickedTab.classList.add('active');
+
+      const agencySection = document.getElementById('agencies-section');
+      const guardSection = document.getElementById('guards-section');
+
+      if (type === 'all') {
+        agencySection.style.display = '';
+        guardSection.style.display = '';
+      } else if (type === 'agency') {
+        agencySection.style.display = '';
+        guardSection.style.display = 'none';
+      } else if (type === 'guard') {
+        agencySection.style.display = 'none';
+        guardSection.style.display = '';
+      }
+    }
+
+    function sortCards(criteria) {
+      if (!criteria) return;
+
+      ['agency-grid', 'guard-grid'].forEach(gridId => {
+        const grid = document.getElementById(gridId);
+        const cards = Array.from(grid.querySelectorAll('.card'));
+
+        cards.sort((a, b) => {
+          if (criteria === 'rating') return parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
+          if (criteria === 'rate-low') return parseInt(a.dataset.rate) - parseInt(b.dataset.rate);
+          if (criteria === 'rate-high') return parseInt(b.dataset.rate) - parseInt(a.dataset.rate);
+          if (criteria === 'exp') return parseInt(b.dataset.exp) - parseInt(a.dataset.exp);
+          return 0;
+        });
+
+        cards.forEach(card => grid.appendChild(card));
+      });
+    }
+  </script>
+</body>
+</html>

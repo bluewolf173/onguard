@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f7f9;
+      --surface:#ffffff;
+      --surface-soft:#f1f3f5;
+      --text:#111111;
+      --muted:#666b73;
+      --line:#e5e7eb;
+      --primary:#000000;
+      --primary-hover:#1f1f1f;
+      --accent:#0ea5a4;
+      --success:#0f9d58;
+      --radius-xl:24px;
+      --radius-lg:18px;
+      --radius-md:14px;
+      --radius-sm:10px;
+      --shadow:0 20px 60px rgba(16,24,40,0.08);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:'Inter',sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,0,0,0.04), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(14,165,164,0.08), transparent 24%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    a:visited,
+    a:active,
+    a:hover,
+    a:focus{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .page{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .brand-side{
+      padding:40px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      gap:28px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      letter-spacing:-0.03em;
+      font-size:22px;
+      color:#111111;
+      text-decoration:none;
+    }
+
+    .logo:visited,
+    .logo:active,
+    .logo:hover,
+    .logo:focus{
+      color:#111111;
+      text-decoration:none;
+    }
+
+    .logo-mark{
+      width:36px;
+      height:36px;
+      border-radius:12px;
+      background:#000;
+      color:#fff;
+      display:grid;
+      place-items:center;
+      font-size:14px;
+      font-weight:800;
+      flex-shrink:0;
+    }
+
+    .help-link{
+      color:var(--muted);
+      text-decoration:none;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .hero{
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      max-width:560px;
+      gap:50px;
+      padding:0;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:rgba(255,255,255,0.7);
+      border:1px solid rgba(17,17,17,0.08);
+      border-radius:999px;
+      padding: 8px 12px;
+      width:max-content;
+      font-size:13px;
+      color:#374151;
+      backdrop-filter: blur(8px);
+    }
+
+    .eyebrow .dot{
+      width:8px;height:8px;border-radius:50%;background:var(--accent);
+    }
+
+    .hero h1{
+      font-size:clamp(38px,5vw,70px);
+      line-height:0.98;
+      letter-spacing:-0.05em;
+      max-width:10ch;
+    }
+
+    .hero p{
+      font-size:18px;
+      color:var(--muted);
+      max-width:52ch;
+    }
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:14px;
+      margin-top:6px;
+    }
+
+    .feature-card{
+      background:rgba(255,255,255,0.72);
+      border:1px solid rgba(17,17,17,0.08);
+      backdrop-filter: blur(8px);
+      padding:16px;
+      border-radius:20px;
+    }
+
+    .feature-card strong{
+      display:block;
+      font-size:14px;
+      margin-bottom:6px;
+    }
+
+    .feature-card span{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .art-card{
+      margin-top:28px;
+      width:min(540px,100%);
+      min-height:260px;
+      border-radius:30px;
+      background:
+        linear-gradient(135deg,#111 0%, #222 32%, #0ea5a4 140%);
+      position:relative;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .art-card::before,
+    .art-card::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      filter:blur(4px);
+    }
+
+    .art-card::before{
+      width:240px;height:240px;
+      background:rgba(255,255,255,0.08);
+      top:-70px;left:-50px;
+    }
+
+    .art-card::after{
+      width:220px;height:220px;
+      background:rgba(255,255,255,0.08);
+      right:-40px;bottom:-60px;
+    }
+
+    .floating-panel{
+      position:absolute;
+      background:rgba(255,255,255,0.94);
+      color:#111;
+      border-radius:22px;
+      padding:18px;
+      box-shadow:0 18px 40px rgba(0,0,0,0.12);
+      border:1px solid rgba(17,17,17,0.06);
+      backdrop-filter: blur(8px);
+    }
+
+    .floating-panel.one{
+      left:22px; top:26px; width:210px;
+    }
+
+    .floating-panel.two{
+      right:22px; top:82px; width:190px;
+    }
+
+    .floating-panel.three{
+      left:140px; bottom:24px; width:250px;
+    }
+
+    .floating-panel small{
+      display:block;
+      color:var(--muted);
+      font-size:12px;
+      margin-bottom:6px;
+    }
+
+    .floating-panel strong{
+      display:block;
+      font-size:18px;
+      letter-spacing:-0.03em;
+    }
+
+    .auth-side{
+      padding:20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .auth-shell{
+      width:min(560px,100%);
+      background:rgba(255,255,255,0.92);
+      border:1px solid rgba(17,17,17,0.08);
+      backdrop-filter: blur(12px);
+      border-radius:32px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .auth-header{
+      padding:28px 28px 12px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .auth-header h2{
+      font-size:32px;
+      line-height:1.05;
+      letter-spacing:-0.04em;
+      margin-bottom:8px;
+    }
+
+    .auth-header p{
+      color:var(--muted);
+      font-size:14px;
+      max-width:40ch;
+    }
+
+    .theme-chip{
+      border:1px solid var(--line);
+      background:#fff;
+      color:#111;
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:13px;
+      font-weight:600;
+      white-space:nowrap;
+    }
+
+    .content{
+      padding:18px 28px 30px;
+    }
+
+    .segment{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      background:var(--surface-soft);
+      border-radius:18px;
+      padding:6px;
+      margin-bottom:24px;
+    }
+
+    .segment button{
+      border:0;
+      background:transparent;
+      color:#4b5563;
+      border-radius:14px;
+      padding:14px 10px;
+      font-weight:700;
+      font-size:14px;
+      cursor:pointer;
+    }
+
+    .segment button.active{
+      background:#fff;
+      color:#111;
+      box-shadow:0 1px 3px rgba(16,24,40,0.08);
+    }
+
+    .step-row{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:22px;
+      flex-wrap:wrap;
+    }
+
+    .step{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .step .bubble{
+      width:28px;
+      height:28px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      border:1px solid var(--line);
+      background:#fff;
+      color:#6b7280;
+      font-size:12px;
+    }
+
+    .step.active{
+      color:#111;
+    }
+
+    .step.active .bubble{
+      background:#111;
+      color:#fff;
+      border-color:#111;
+    }
+
+    .step.done .bubble{
+      background:#eaf8f2;
+      color:var(--success);
+      border-color:#cceedd;
+    }
+
+    .connector{
+      flex:1;
+      min-width:24px;
+      height:1px;
+      background:var(--line);
+    }
+
+    .panel{
+      display:none;
+      animation:fade .24s ease;
+    }
+
+    .panel.active{
+      display:block;
+    }
+
+    @keyframes fade{
+      from{opacity:0;transform:translateY(4px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .panel h3{
+      font-size:22px;
+      letter-spacing:-0.03em;
+      margin-bottom:6px;
+    }
+
+    .panel-intro{
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:20px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-bottom:14px;
+    }
+
+    .field.full{
+      grid-column:1 / -1;
+    }
+
+    label{
+      font-size:13px;
+      font-weight:700;
+      color:#1f2937;
+    }
+
+    input, select{
+      width:100%;
+      height:52px;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:16px;
+      padding:0 16px;
+      outline:none;
+      font-size:15px;
+      color:#111;
+    }
+
+    input::placeholder{
+      color:#9aa1aa;
+    }
+
+    input:focus, select:focus{
+      border-color:#111;
+      box-shadow:0 0 0 4px rgba(17,17,17,0.06);
+    }
+
+    .input-inline{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:10px;
+    }
+
+    .otp-group{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:10px;
+    }
+
+    .otp-group input{
+      text-align:center;
+      font-size:18px;
+      font-weight:700;
+      padding:0;
+    }
+
+    .helper-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:-2px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+
+    .helper-text{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .link-btn{
+      border:0;
+      background:none;
+      color:#111;
+      font-weight:700;
+      font-size:13px;
+      cursor:pointer;
+      padding:0;
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      height:52px;
+      padding:0 18px;
+      border-radius:16px;
+      border:1px solid #111;
+      font-weight:700;
+      font-size:15px;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:#111;
+      color:#fff;
+    }
+
+    .btn-primary:hover{
+      background:var(--primary-hover);
+    }
+
+    .btn-secondary{
+      background:#fff;
+      color:#111;
+      border-color:var(--line);
+    }
+
+    .note{
+      margin-top:16px;
+      padding:14px 16px;
+      border-radius:16px;
+      background:#f8fafb;
+      border:1px solid var(--line);
+      color:#4b5563;
+      font-size:13px;
+    }
+
+    .footer-note{
+      margin-top:20px;
+      font-size:12px;
+      color:#6b7280;
+    }
+
+    .footer-note a{
+      color:#111;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    @media (max-width: 1080px){
+      .page{
+        grid-template-columns:1fr;
+      }
+      .brand-side{
+        padding-bottom:8px;
+      }
+      .hero{
+        max-width:none;
+      }
+      .feature-grid{
+        grid-template-columns:1fr;
+      }
+      .art-card{
+        min-height:220px;
+      }
+    }
+
+    @media (max-width: 640px){
+      .brand-side{
+        padding:20px 20px 6px;
+      }
+      .auth-side{
+        padding:14px;
+      }
+      .auth-shell{
+        border-radius:24px;
+      }
+      .auth-header,
+      .content{
+        padding-left:18px;
+        padding-right:18px;
+      }
+      .segment{
+        grid-template-columns:1fr;
+      }
+      .grid{
+        grid-template-columns:1fr;
+      }
+      .otp-group{
+        grid-template-columns:repeat(6, minmax(40px,1fr));
+      }
+      .actions .btn{
+        width:100%;
+      }
+      .floating-panel{
+        transform:scale(.92);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="brand-side">
+      <div class="topbar">
+        <a href="Ghome.html" class="logo" aria-label="Back to Guard home">
+          <div class="logo-mark">ON</div>
+          <span>Guard</span>
+        </a>
+       
+      </div>
+
+      <div class="hero">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          <span>Fast onboarding for users, agents and agencies</span>
+        </div>
+
+        <h1>Create your account in a few simple steps.</h1>
+        <p>
+          A clean, guided signup flow with OTP verification and role-specific profile creation.
+          Choose your account type and complete only the details that matter.
+        </p>
+
+        <!-- 
+        <div class="feature-grid">
+          <div class="feature-card">
+            <strong>User signup</strong>
+            <span>Mobile number, OTP verification and basic profile details.</span>
+          </div>
+          <div class="feature-card">
+            <strong>Agent onboarding</strong>
+            <span>Professional identity, training, skill and optional agency mapping.</span>
+          </div>
+          <div class="feature-card">
+            <strong>Agency registration</strong>
+            <span>Email verification with service credentials and operational details.</span>
+          </div>
+        </div> 
+        -->
+
+        <!--
+        <div class="art-card">
+          <div class="floating-panel one">
+            <small>Step 1</small>
+            <strong>Select account type</strong>
+          </div>
+          <div class="floating-panel two">
+            <small>Step 2</small>
+            <strong>Verify with OTP</strong>
+          </div>
+          <div class="floating-panel three">
+            <small>Step 3</small>
+            <strong>Complete profile and get started</strong>
+          </div>
+        </div>
+        -->
+      </div>
+    </section>
+
+    <section class="auth-side">
+      <div class="auth-shell">
+        <div class="auth-header">
+          <div>
+            <h2>Sign up</h2>
+            <p>Choose a role and complete the verification flow to create your profile.</p>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="segment" id="roleTabs">
+            <button class="active" data-role="user">User</button>
+            <button data-role="agent">Agent</button>
+            <button data-role="agency">Agency</button>
+          </div>
+
+          <div class="step-row" id="stepRow">
+            <div class="step active"><span class="bubble">1</span><span>Verify</span></div>
+            <div class="connector"></div>
+            <div class="step"><span class="bubble">2</span><span>Profile</span></div>
+            <div class="connector"></div>
+            <div class="step"><span class="bubble">3</span><span>Finish</span></div>
+          </div>
+
+          <!-- USER -->
+          <div class="role-view active" data-view="user">
+            <div class="panel active" data-step-panel="1">
+              <h3>User verification</h3>
+              <p class="panel-intro">Enter your mobile number and verify it with OTP.</p>
+
+              <div class="field">
+                <label>Mobile number</label>
+                <div class="input-inline">
+                  <input type="tel" placeholder="+91 98765 43210" />
+                  <button class="btn btn-secondary next-btn">Send OTP</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Enter OTP</label>
+                <div class="otp-group">
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                </div>
+              </div>
+
+              <div class="helper-row">
+                <span class="helper-text">Code sent to your mobile number.</span>
+                <button class="link-btn">Resend OTP</button>
+              </div>
+
+              <div class="actions">
+                <button class="btn btn-primary next-btn">Verify & Continue</button>
+              </div>
+            </div>
+
+            <div class="panel" data-step-panel="2">
+              <h3>Create user profile</h3>
+              <p class="panel-intro">Fill in your basic information to complete signup.</p>
+
+              <div class="grid">
+                <div class="field full">
+                  <label>Full name</label>
+                  <input type="text" placeholder="Enter full name" />
+                </div>
+
+                <div class="field">
+                  <label>Email ID</label>
+                  <input type="email" placeholder="Enter email address" />
+                </div>
+
+                <div class="field">
+                  <label>City</label>
+                  <input type="text" placeholder="Enter city" />
+                </div>
+              </div>
+
+              <div class="actions">
+                <button class="btn btn-secondary back-btn">Back</button>
+                <button class="btn btn-primary next-btn">Create profile</button>
+              </div>
+            </div>
+
+            <div class="panel" data-step-panel="3">
+              <h3>Profile ready</h3>
+              <p class="panel-intro">Your user account has been created successfully.</p>
+              <div class="note">
+                Verified mobile number, personal details and city have been saved to your profile.
+              </div>
+              <div class="actions">
+                <button class="btn btn-primary">Go to dashboard</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AGENT -->
+          <div class="role-view" data-view="agent">
+            <div class="panel active" data-step-panel="1">
+              <h3>Agent verification</h3>
+              <p class="panel-intro">Verify your mobile number before completing professional details.</p>
+
+              <div class="field">
+                <label>Mobile number</label>
+                <div class="input-inline">
+                  <input type="tel" placeholder="+91 98765 43210" />
+                  <button class="btn btn-secondary next-btn">Send OTP</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Enter OTP</label>
+                <div class="otp-group">
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                </div>
+              </div>
+
+              <div class="helper-row">
+                <span class="helper-text">Please enter the code received on your mobile number.</span>
+                <button class="link-btn">Resend OTP</button>
+              </div>
+
+              <div class="actions">
+                <button class="btn btn-primary next-btn">Verify & Continue</button>
+              </div>
+            </div>
+
+            <div class="panel" data-step-panel="2">
+              <h3>Create agent profile</h3>
+              <p class="panel-intro">Add your identity and work-related information.</p>
+
+              <div class="grid">
+                <div class="field full">
+                  <label>Full name</label>
+                  <input type="text" placeholder="Enter full name" />
+                </div>
+
+                <div class="field">
+                  <label>Email ID</label>
+                  <input type="email" placeholder="Enter email address" />
+                </div>
+
+                <div class="field">
+                  <label>Aadhar card</label>
+                  <input type="text" placeholder="Enter Aadhar number" />
+                </div>
+
+                <div class="field">
+                  <label>PAN card (optional)</label>
+                  <input type="text" placeholder="Enter PAN number" />
+                </div>
+
+                <div class="field">
+                  <label>Trained from institute</label>
+                  <input type="text" placeholder="Enter institute name" />
+                </div>
+
+                <div class="field">
+                  <label>Skill</label>
+                  <input type="text" placeholder="Enter primary skill" />
+                </div>
+
+                <div class="field full">
+                  <label>Agency ID (if associated)</label>
+                  <input type="text" placeholder="Enter agency ID" />
+                </div>
+              </div>
+
+              <div class="actions">
+                <button class="btn btn-secondary back-btn">Back</button>
+                <button class="btn btn-primary next-btn">Create profile</button>
+              </div>
+            </div>
+
+            <div class="panel" data-step-panel="3">
+              <h3>Agent profile created</h3>
+              <p class="panel-intro">Your professional profile is ready for review and onboarding.</p>
+              <div class="note">
+                Mobile verification is completed and your professional information has been captured.
+              </div>
+              <div class="actions">
+                <button class="btn btn-primary">Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AGENCY -->
+          <div class="role-view" data-view="agency">
+            <div class="panel active" data-step-panel="1">
+              <h3>Agency verification</h3>
+              <p class="panel-intro">Sign up using email ID and verify it with OTP.</p>
+
+              <div class="field">
+                <label>Email ID</label>
+                <div class="input-inline">
+                  <input type="email" placeholder="agency@example.com" />
+                  <button class="btn btn-secondary next-btn">Send OTP</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Enter OTP</label>
+                <div class="otp-group">
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                  <input maxlength="1" />
+                </div>
+              </div>
+
+              <div class="helper-row">
+                <span class="helper-text">Verification code sent to your registered email.</span>
+                <button class="link-btn">Resend OTP</button>
+              </div>
+
+              <div class="actions">
+                <button class="btn btn-primary next-btn">Verify & Continue</button>
+              </div>
+            </div>
+
+            <div class="panel" data-step-panel="2">
+              <h3>Create agency profile</h3>
+              <p class="panel-intro">Provide the agency details to complete registration.</p>
+
+              <div class="grid">
+                <div class="field full">
+                  <label>Agency name</label>
+                  <input type="text" placeholder="Enter agency name" />
+                </div>
+
+                <div class="field">
+                  <label>License number</label>
+                  <input type="text" placeholder="Enter license number" />
+                </div>
+
+                <div class="field">
+                  <label>Years in service</label>
+                  <input type="number" placeholder="Enter years in service" />
+                </div>
+
+                <div class="field full">
+                  <label>Area of operation</label>
+                  <input type="text" placeholder="Enter service area or locations" />
+                </div>
+              </div>
+
+              <div class="actions">
+                <button class="btn btn-secondary back-btn">Back</button>
+                <button class="btn btn-primary next-btn">Create profile</button>
+              </div>
+            </div>
+
+            <div class="panel" data-step-panel="3">
+              <h3>Agency account ready</h3>
+              <p class="panel-intro">Your agency registration has been completed successfully.</p>
+              <div class="note">
+                Email verification and agency credentials have been recorded for your account.
+              </div>
+              <div class="actions">
+                <button class="btn btn-primary">Open portal</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="footer-note">
+            By continuing, you agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('#roleTabs button');
+    const views = document.querySelectorAll('.role-view');
+    const stepRow = document.getElementById('stepRow');
+
+    function setStep(step){
+      const steps = stepRow.querySelectorAll('.step');
+      steps.forEach((item, index) => {
+        item.classList.remove('active', 'done');
+        const current = index + 1;
+        if (current < step) item.classList.add('done');
+        if (current === step) item.classList.add('active');
+      });
+    }
+
+    function resetPanels(view){
+      const panels = view.querySelectorAll('.panel');
+      panels.forEach((panel, index) => {
+        panel.classList.toggle('active', index === 0);
+      });
+      setStep(1);
+    }
+
+    function showRole(role){
+      tabs.forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.role === role);
+      });
+
+      views.forEach(view => {
+        const isMatch = view.dataset.view === role;
+        view.classList.toggle('active', isMatch);
+
+        if (isMatch) {
+          resetPanels(view);
+        } else {
+          view.querySelectorAll('.panel').forEach(panel => {
+            panel.classList.remove('active');
+          });
+        }
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        showRole(tab.dataset.role);
+      });
+    });
+
+    views.forEach(view => {
+      const panels = view.querySelectorAll('.panel');
+
+      view.addEventListener('click', (e) => {
+        const currentIndex = [...panels].findIndex(panel => panel.classList.contains('active'));
+
+        if (e.target.classList.contains('next-btn')) {
+          if (currentIndex < panels.length - 1) {
+            panels[currentIndex].classList.remove('active');
+            panels[currentIndex + 1].classList.add('active');
+            setStep(currentIndex + 2);
+          }
+        }
+
+        if (e.target.classList.contains('back-btn')) {
+          if (currentIndex > 0) {
+            panels[currentIndex].classList.remove('active');
+            panels[currentIndex - 1].classList.add('active');
+            setStep(currentIndex);
+          }
+        }
+      });
+    });
+
+    showRole('user');
+  </script>
+</body>
+</html>
